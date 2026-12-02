@@ -10,7 +10,7 @@ document.querySelectorAll('[data-video]').forEach(button => {
 });
 
 if (location.pathname === '/' || location.pathname === '/index.html') {
-  const legacy = {work:'/work',projects:'/work',content:'/work',archive:'/work#more-projects',experience:'/experience',proof:'/experience#training-tools',about:'/about',contact:'/contact'};
+  const legacy = {work:'/work',projects:'/work',content:'/work',archive:'/work#more-projects',experience:'/experience',proof:'/experience#training-record',about:'/about',contact:'/contact'};
   const followLegacy = () => {
     const destination = legacy[location.hash.slice(1)];
     if (destination) {

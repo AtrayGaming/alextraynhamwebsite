@@ -1,14 +1,14 @@
 # alextraynham.com
 
-Alex Traynham's portfolio. Static HTML, CSS, and JavaScript, with no framework, build step, or backend. Warm paper, black type, one brick-red accent, original thumbnails, and script excerpts carry across focused pages.
+Alex Traynham's portfolio. Static HTML, CSS, and JavaScript, with no framework or build step for the pages. The contact form uses a Cloudflare Pages Function. Warm paper, black type, one brick-red accent, original thumbnails, and script excerpts carry across focused pages.
 
 ## Pages
 
 - `/`: a personal introduction and three project stories with original thumbnails, a dated analytics snapshot, a script excerpt, and links into the full case studies.
 - `/work`: the complete project index and supporting academic PDFs.
-- `/experience`: roles, education, training tools, and the resume download.
+- `/experience`: roles, education, on-the-job training record, and the resume download.
 - `/about`: Alex's story and direction.
-- `/contact`: email, LinkedIn, and resume.
+- `/contact`: email, LinkedIn, resume, and a form. The form posts to `functions/api/contact.js`, verifies Cloudflare Turnstile, and uses an email-service binding. Preview deployments need the appropriate bindings to send; otherwise use the direct email link.
 - `/one-group-different-speeds`: independent content proposal.
 - `/youtube-content`: published creator work, dated analytics, and proposed packaging tests.
 - `/guest-experience`: research, operations perspective, and a communication sample.
@@ -31,9 +31,9 @@ Workers with Static Assets is a separate planned hosting change. Do not add a fr
 
 Keep independent concepts, academic research, published work, and future tests clearly labeled. Do not add outcomes or performance claims without a source, date range, and methodology. Prefer durable descriptions; existing analytics snapshots remain explicitly dated. Preserve Alex's plain first-person voice.
 
-MBA wording reflects the confirmed January 2027 Evening MBA start.
+MBA wording reflects enrollment for the January 2027 Evening MBA start.
 
-The homepage "Where I am headed" block carries a short-term entry (Dezerland marketing role, Evening MBA). Update or remove that entry the month either fact changes; a status block is only an asset while it is current. The resume PDF is still the existing file and needs a separate factual refresh before the new site is promoted to production. Replace it with a verified PDF under the same filename; do not run binary content through a text upload API.
+The homepage "Where I am headed" block carries a short-term entry (Dezerland marketing role, Evening MBA). Update or remove that entry the month either fact changes; a status block is only an asset while it is current. Verify the dated training and creator figures against the resume and relevant case studies before each release. Keep the public resume filename stable.
 
 For a case study, show the opportunity, audience, Alex's role, decisions, visible deliverables, evidence, limits, and next step. PDFs support the page rather than replace it.
 
