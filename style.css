@@ -509,7 +509,7 @@ h1 em, h2 em, h3 em, h4 em { font-family: inherit; font-style: normal; font-weig
 .button.primary:hover { background: var(--accent-ink); border-color: var(--accent-ink); }
 .button.primary span { margin-left: 1.5rem; }
 .intro-studio { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.85fr); align-items: center; gap: 5rem; padding: 4.5rem 0 5rem; }
-.intro-studio h1 { font-size: clamp(4rem, 8.5vw, 7.4rem); letter-spacing: -0.07em; line-height: 1.02; margin: 1.2rem 0 1.6rem; }
+.intro-studio h1 { font-size: clamp(3.4rem, 6.3vw, 5.6rem); letter-spacing: -0.07em; line-height: 1.02; margin: 1.2rem 0 1.6rem; }
 .intro-statement { font-size: clamp(1.5rem, 2.6vw, 2.1rem); line-height: 1.3; font-weight: 550; letter-spacing: -0.025em; max-width: 35rem; }
 .intro-detail { max-width: 35rem; }
 .intro-footnote { color: var(--muted); font-size: 0.84rem; margin: 1.75rem 0 0; }
@@ -591,7 +591,7 @@ h1 em, h2 em, h3 em, h4 em { font-family: inherit; font-style: normal; font-weig
 .case-evidence a { font-weight: 600; }
 @media (max-width: 900px) {
   .intro-studio { gap: 2rem; }
-  .intro-studio h1 { font-size: 5rem; }
+  .intro-studio h1 { font-size: clamp(3.2rem, 6.8vw, 4.9rem); }
   .intro-studio .actions { gap: 1rem; }
   .creator-feature, .pitch-feature, .research-feature { gap: 2rem; }
   .work-page .work-row { gap: 1.5rem; }
@@ -604,7 +604,7 @@ h1 em, h2 em, h3 em, h4 em { font-family: inherit; font-style: normal; font-weig
   .nav-links li { flex: 1; text-align: center; }
   .nav-links a { display: flex; justify-content: center; padding: 0.6rem 0.2rem; font-size: 0.85rem; }
   .intro-studio { grid-template-columns: 1fr; padding: 2.5rem 0 3rem; gap: 2rem; }
-  .intro-studio h1 { font-size: clamp(3.8rem, 18vw, 6rem); }
+  .intro-studio h1 { font-size: clamp(2.65rem, 10.8vw, 4.4rem); }
   .intro-statement { font-size: 1.6rem; }
   .intro-studio .portrait-note { width: min(80%, 18rem); justify-self: center; }
   .intro-studio .eyebrow { font-size: 0.7rem; }
