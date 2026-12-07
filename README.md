@@ -1,53 +1,39 @@
-# alextraynham.com
+# Alex Traynham’s portfolio
 
-Alex Traynham's portfolio. Static HTML, CSS, and JavaScript, with no framework or build step for the pages. The contact form uses a Cloudflare Pages Function. Warm paper, black type, one brick-red accent, original thumbnails, and script excerpts carry across focused pages.
+[Visit the live site](https://alextraynham.com/) · [Browse the work](https://alextraynham.com/work) · [Download the résumé](https://alextraynham.com/resume)
 
-## Pages
+I make videos, work with guests, and train new Team Members at Epic Universe. This site brings together published creator work, campaign and writing samples, and guest-experience projects.
 
-- `/`: a personal introduction and three project stories with original thumbnails, a dated analytics snapshot, a script excerpt, and links into the full case studies.
-- `/work`: the complete project index and supporting academic PDFs.
-- `/experience`: roles, education, on-the-job training record, and the resume download.
-- `/about`: Alex's story and direction.
-- `/contact`: email, LinkedIn, resume, and a form. The form posts to `functions/api/contact.js`, verifies Cloudflare Turnstile, and uses an email-service binding. Preview deployments need the appropriate bindings to send; otherwise use the direct email link.
-- `/game-generations`: published Instagram launch led by a UCF project team.
-- `/one-group-different-speeds`: independent content proposal with an email and landing-page writing sample.
-- `/youtube-content`: published creator work, dated analytics, and proposed packaging tests.
-- `/guest-experience`: research, operations perspective, and a communication sample.
-- `/curse-tracker`: independent concept case study.
-- Existing PDFs retain their original filenames and URLs.
+## Start here
 
-Shared navigation appears on every page. The four primary links stay visible on mobile. Active links use `aria-current="page"`; case studies keep Work selected. Page navigation uses real links and does not depend on JavaScript.
+| Project | What’s inside |
+| --- | --- |
+| [AtrayGaming](https://alextraynham.com/youtube-content) | A YouTube channel I run, published videos, and a dated look at what people watched. |
+| [Game Generations](https://alextraynham.com/game-generations) | The first three posts our UCF team published for a retro-versus-modern gaming brand, and what I owned as content strategist. |
+| [One Group, Different Speeds](https://alextraynham.com/one-group-different-speeds) | An independent Celestial Park video concept with a script, storyboard, and email-to-landing-page sample. |
 
-Legacy homepage fragments (`#work`, `#projects`, `#content`, `#archive`, `#experience`, `#proof`, `#about`, `#contact`) route to their new pages through a small script. Without JavaScript, each old fragment exposes a link to its new destination. `#top` still targets the introduction. URL fragments are not sent to the server, so these cannot be handled by HTTP redirects alone.
+## How the site is organized
 
-## Preview and deployment
+| Path | Purpose |
+| --- | --- |
+| `index.html`, `work.html`, other top-level HTML | The pages. Cloudflare Pages serves them at extensionless URLs. |
+| `style.css`, `script.js` | Shared styles and the redirect helper for old homepage links. |
+| `assets/`, top-level PDFs | Images, audio, video, and public documents. Keep existing public filenames and links stable. |
+| `functions/api/contact.js` | The contact form handler. Production uses Turnstile and a configured email binding. Never commit local credentials. |
+| `_redirects`, `robots.txt`, `sitemap.xml` | Public redirects and search engine settings. |
+| `scripts/check_release.py` | Checks local links, section anchors, the sitemap, and the résumé file. |
 
-Cloudflare Pages remains the host for this design release. The repository has no build command. Pages serves clean extensionless URLs for the HTML files. A basic local server can preview individual `.html` files, but will need extensionless routing to exercise the site navigation.
+## Work on a change
 
-Changes go through a feature branch and pull request. Cloudflare's existing Git integration builds branch previews. Review the preview before merging: a push to `main` triggers production automatically. A draft PR is not a production deployment.
+The site uses static HTML, CSS, and JavaScript. There’s no package install or build command for the pages.
 
-Workers with Static Assets is a separate planned hosting change. Do not add a framework or runtime Worker just to serve these pages. Preserve the existing Pages project and a known-good deployment until any later migration is verified.
+1. Edit on a feature branch. For a quick local look, run `python3 -m http.server 8000` from the repository root and open `http://localhost:8000/index.html`. That server doesn’t mimic Cloudflare’s extensionless routes or contact form.
+2. Run `python3 scripts/check_release.py`. The pull request runs the same check in GitHub Actions.
+3. Open the Cloudflare Pages preview linked in the pull request. Check the changed pages on desktop and mobile, including any downloads, keyboard navigation, and links into those pages. Use the contact email link if the preview does not have the form bindings.
+4. Merge to `main` only after approving the preview. That publishes to [alextraynham.com](https://alextraynham.com/). Check the public pages after deployment. If needed, roll back in Cloudflare Pages and revert the release commit so Git matches production.
 
-## Content maintenance
+## Publishing notes
 
-Keep independent concepts, academic research, published work, and future tests clearly labeled. Do not add outcomes or performance claims without a source, date range, and methodology. Prefer durable descriptions; existing analytics snapshots remain explicitly dated. Preserve Alex's plain first-person voice.
-
-MBA wording reflects enrollment for the January 2027 Evening MBA start.
-
-The homepage "Where I am headed" block carries a short-term entry (Dezerland marketing role, Evening MBA). Update or remove that entry the month either fact changes; a status block is only an asset while it is current. Verify the dated training and creator figures against the resume and relevant case studies before each release. Keep the public resume filename stable.
-
-For a case study, show the opportunity, audience, Alex's role, decisions, visible deliverables, evidence, limits, and next step. PDFs support the page rather than replace it.
-
-Add new canonical URLs to `sitemap.xml`. Update the CSS/JS query version when shared assets change. The YouTube player loads only on request, and its external viewing link works without site JavaScript.
-
-## Release review
-
-Run `python3 scripts/check_release.py` before publishing to check local links, section anchors, and sitemap entries. Then test the same paths in the Cloudflare preview. When the training snapshot changes, check the homepage, Experience, and public résumé together.
-
-- Check every page, project URL, PDF, legacy fragment, and an unknown URL (real 404).
-- Test direct entry, refresh, Back/Forward, and primary navigation on desktop and mobile.
-- Check keyboard focus, skip links, active-page indication, reduced motion, 200% zoom, and narrow screens.
-- Confirm the YouTube frame takes no space before it loads and the direct YouTube link remains usable.
-- Check page titles, descriptions, canonical URLs, sitemap, and preview indexing headers.
-- Review the factual copy and refresh the resume before production approval.
-- Record the current production deployment before release. Roll back through Pages to the prior deployment if needed, then revert the release commit to keep Git history aligned.
+- Label published work, coursework, and untested concepts accurately. Keep dated metrics tied to their sources, and update Home, Experience, and the résumé together when training numbers change.
+- Check time-sensitive entries, including school and job start dates, when updating the page that mentions them.
+- Add new public pages to the sitemap. Keep existing routes, section links, and PDF filenames stable. Bump the version in CSS or JavaScript links if shared files change.
