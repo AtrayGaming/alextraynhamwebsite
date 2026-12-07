@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+<rect width="640" height="400" fill="#F3EEE5"/>
+<path d="M48 69h544M48 331h544" stroke="#1C1A17" stroke-width="2"/>
+<text x="48" y="118" font-family="system-ui,sans-serif" font-size="18" font-weight="700" letter-spacing="3" fill="#96402D">INSTAGRAM LAUNCH</text>
+<text x="48" y="185" font-family="system-ui,sans-serif" font-size="48" font-weight="750" fill="#1C1A17">Game Generations</text>
+<g font-family="system-ui,sans-serif" font-size="20" font-weight="650" fill="#1C1A17">
+<text x="48" y="275">01 Welcome</text><text x="248" y="275">02 Reveal</text><text x="448" y="275">03 Invite</text>
+</g>
+</svg>
