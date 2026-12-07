@@ -9,7 +9,8 @@ Alex Traynham's portfolio. Static HTML, CSS, and JavaScript, with no framework o
 - `/experience`: roles, education, on-the-job training record, and the resume download.
 - `/about`: Alex's story and direction.
 - `/contact`: email, LinkedIn, resume, and a form. The form posts to `functions/api/contact.js`, verifies Cloudflare Turnstile, and uses an email-service binding. Preview deployments need the appropriate bindings to send; otherwise use the direct email link.
-- `/one-group-different-speeds`: independent content proposal.
+- `/game-generations`: published Instagram launch led by a UCF project team.
+- `/one-group-different-speeds`: independent content proposal with an email and landing-page writing sample.
 - `/youtube-content`: published creator work, dated analytics, and proposed packaging tests.
 - `/guest-experience`: research, operations perspective, and a communication sample.
 - `/curse-tracker`: independent concept case study.
@@ -40,6 +41,8 @@ For a case study, show the opportunity, audience, Alex's role, decisions, visibl
 Add new canonical URLs to `sitemap.xml`. Update the CSS/JS query version when shared assets change. The YouTube player loads only on request, and its external viewing link works without site JavaScript.
 
 ## Release review
+
+Run `python3 scripts/check_release.py` before publishing to check local links, section anchors, and sitemap entries. Then test the same paths in the Cloudflare preview. When the training snapshot changes, check the homepage, Experience, and public résumé together.
 
 - Check every page, project URL, PDF, legacy fragment, and an unknown URL (real 404).
 - Test direct entry, refresh, Back/Forward, and primary navigation on desktop and mobile.
